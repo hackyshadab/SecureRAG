@@ -259,9 +259,9 @@ SecureRAG/
 ├── docs/
 ├── scripts/
 ├── sample_documents/
-├── data/                 # runtime data; excluded from Git and ZIP
+├── data/                 
 ├── assets/
-└── screenshots/          # add local screenshots here
+└── screenshots/         
 ```
 
 ## Installation
