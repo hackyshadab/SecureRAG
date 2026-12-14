@@ -1,0 +1,968 @@
+Complete Technical Knowledge Base: DevSecOps, Application Security & MLOps
+1. Introduction
+
+This knowledge base covers three important domains of modern software engineering and security:
+
+DevSecOps
+Application Security (AppSec)
+Machine Learning Operations (MLOps)
+
+The purpose of this document is to provide foundational, intermediate, and advanced technical knowledge that can be used for learning, implementation, troubleshooting, architecture design, security assessments, and interview preparation.
+
+PART 1: DEVSECOPS
+2. What is DevSecOps?
+
+DevSecOps stands for Development, Security, and Operations. It is an approach that integrates security practices throughout the Software Development Life Cycle (SDLC).
+
+Traditional security testing often happens at the end of development. DevSecOps shifts security left, meaning security is considered from the initial design and development phases.
+
+Core Principles
+Shift-left security.
+Security automation.
+Continuous security monitoring.
+Infrastructure as Code (IaC).
+Secure CI/CD pipelines.
+Continuous compliance.
+Developer-security collaboration.
+Policy as Code.
+Continuous vulnerability management.
+3. DevSecOps Lifecycle
+3.1 Plan
+Threat modeling.
+Security requirements.
+Risk assessment.
+Compliance requirements.
+Security architecture reviews.
+3.2 Code
+Secure coding practices.
+Git security.
+Branch protection.
+Secret detection.
+Static Application Security Testing (SAST).
+3.3 Build
+Dependency scanning.
+Software Composition Analysis (SCA).
+Container image scanning.
+Build artifact integrity.
+Software Bill of Materials (SBOM).
+3.4 Test
+SAST.
+DAST.
+Interactive Application Security Testing (IAST).
+API security testing.
+Unit and integration security testing.
+Infrastructure security testing.
+3.5 Release
+Artifact signing.
+Image verification.
+Security approvals.
+Release policy enforcement.
+3.6 Deploy
+Kubernetes security.
+Container security.
+Infrastructure as Code scanning.
+Runtime configuration validation.
+Least privilege access.
+3.7 Operate and Monitor
+SIEM integration.
+Runtime threat detection.
+Vulnerability management.
+Security incident response.
+Continuous compliance monitoring.
+4. Important DevSecOps Tools
+CI/CD
+Jenkins
+GitHub Actions
+GitLab CI/CD
+Azure DevOps
+Argo CD
+Tekton
+SAST
+SonarQube
+Semgrep
+Checkmarx
+Fortify
+CodeQL
+SCA
+Snyk
+OWASP Dependency-Check
+Trivy
+Mend
+Secret Scanning
+Gitleaks
+TruffleHog
+GitHub Secret Scanning
+Container Security
+Trivy
+Grype
+Clair
+Docker Scout
+IaC Security
+Checkov
+tfsec
+KICS
+Terrascan
+Kubernetes Security
+Kubescape
+kube-bench
+Falco
+Kyverno
+OPA Gatekeeper
+5. Infrastructure as Code Security
+
+Infrastructure as Code allows infrastructure to be defined and managed through configuration files.
+
+Common tools:
+
+Terraform
+Ansible
+Pulumi
+AWS CloudFormation
+
+Important security practices:
+
+Avoid hardcoded credentials.
+Enforce encryption.
+Restrict network exposure.
+Enable logging.
+Apply least privilege IAM.
+Scan IaC before deployment.
+Use approved reusable modules.
+Protect Terraform state files.
+6. Container and Kubernetes Security
+
+Important concepts:
+
+Container image hardening.
+Minimal base images.
+Non-root containers.
+Image vulnerability scanning.
+Image signing and verification.
+Kubernetes RBAC.
+Network Policies.
+Pod Security Standards.
+Secrets management.
+Admission controllers.
+Runtime monitoring.
+7. Software Supply Chain Security
+
+Software supply chain security protects software from compromised dependencies, build systems, artifacts, and distribution mechanisms.
+
+Important concepts:
+
+SBOM.
+SLSA framework.
+Sigstore.
+Cosign.
+Artifact signing.
+Dependency pinning.
+Provenance verification.
+Trusted build environments.
+Dependency vulnerability tracking.
+8. DevSecOps Metrics
+
+Useful metrics include:
+
+Mean Time to Remediate (MTTR).
+Mean Time to Detect (MTTD).
+Vulnerability density.
+Critical vulnerability count.
+Percentage of pipelines with security scanning.
+Security policy violation rate.
+Dependency risk.
+Deployment failure rate.
+Compliance coverage.
+PART 2: APPLICATION SECURITY (APPSEC)
+9. What is Application Security?
+
+Application Security is the practice of protecting applications against vulnerabilities, unauthorized access, data breaches, and malicious activities throughout their lifecycle.
+
+AppSec covers:
+
+Web application security.
+API security.
+Mobile application security.
+Authentication and authorization.
+Secure coding.
+Security architecture.
+Vulnerability assessment.
+Penetration testing.
+Security testing automation.
+10. OWASP Top 10
+
+The OWASP Top 10 is a widely recognized awareness document describing critical web application security risk categories.
+
+The 2025 edition includes:
+
+Broken Access Control.
+Security Misconfiguration.
+Software Supply Chain Failures.
+Cryptographic Failures.
+Injection.
+Insecure Design.
+Authentication Failures.
+Software or Data Integrity Failures.
+Security Logging and Alerting Failures.
+Mishandling of Exceptional Conditions.
+
+Each category represents a different class of application security risk.
+
+11. Common Application Vulnerabilities
+Injection
+
+Occurs when untrusted input is interpreted as executable commands or queries.
+
+Examples:
+
+SQL Injection.
+NoSQL Injection.
+OS Command Injection.
+LDAP Injection.
+
+Prevention:
+
+Parameterized queries.
+Input validation.
+Context-aware output encoding.
+Safe APIs.
+Least privilege database access.
+Cross-Site Scripting (XSS)
+
+XSS occurs when malicious scripts execute in a victim's browser through an application.
+
+Types:
+
+Stored XSS.
+Reflected XSS.
+DOM-based XSS.
+
+Prevention:
+
+Context-aware output encoding.
+Content Security Policy.
+Safe DOM manipulation.
+Input sanitization where appropriate.
+Cross-Site Request Forgery (CSRF)
+
+CSRF tricks an authenticated browser into submitting an unintended request.
+
+Prevention:
+
+CSRF tokens.
+SameSite cookies.
+Origin validation.
+Appropriate HTTP methods.
+Broken Access Control
+
+Occurs when users can access resources or perform actions beyond their permissions.
+
+Prevention:
+
+Server-side authorization.
+Role-Based Access Control (RBAC).
+Attribute-Based Access Control (ABAC).
+Object-level authorization.
+Deny-by-default policies.
+Server-Side Request Forgery (SSRF)
+
+SSRF occurs when an application makes server-side requests based on insufficiently validated user input.
+
+Prevention:
+
+Destination allowlists.
+Network segmentation.
+Egress filtering.
+URL and DNS validation.
+Blocking access to sensitive internal services.
+12. Authentication and Authorization
+Authentication
+
+Verifies the identity of a user or system.
+
+Common approaches:
+
+Password authentication.
+Multi-Factor Authentication (MFA).
+OAuth 2.0.
+OpenID Connect.
+SAML.
+Passkeys.
+Authorization
+
+Determines what an authenticated identity is allowed to access.
+
+Models:
+
+RBAC.
+ABAC.
+PBAC.
+ACL.
+Important Concepts
+JWT.
+Session management.
+Refresh tokens.
+Access tokens.
+Password hashing.
+Secure cookie attributes.
+Account lockout.
+Rate limiting.
+13. API Security
+
+Important API security risks:
+
+Broken Object Level Authorization (BOLA).
+Broken Function Level Authorization (BFLA).
+Broken Authentication.
+Excessive Data Exposure.
+Unrestricted Resource Consumption.
+Security Misconfiguration.
+Improper Inventory Management.
+Unsafe Consumption of APIs.
+
+Security controls:
+
+API authentication.
+Authorization at object level.
+Rate limiting.
+Request validation.
+Schema validation.
+API gateways.
+TLS.
+Logging and monitoring.
+API version management.
+14. Security Testing Methodologies
+SAST
+
+Analyzes source code without executing the application.
+
+DAST
+
+Tests running applications from the outside.
+
+IAST
+
+Analyzes application behavior during execution.
+
+SCA
+
+Identifies vulnerable third-party dependencies.
+
+Manual Security Review
+
+Evaluates code, architecture, authentication, authorization, and business logic.
+
+Penetration Testing
+
+Authorized security testing designed to identify and validate security weaknesses.
+
+15. Threat Modeling
+
+Threat modeling identifies potential threats during application design.
+
+Common methodologies:
+
+STRIDE
+Spoofing.
+Tampering.
+Repudiation.
+Information Disclosure.
+Denial of Service.
+Elevation of Privilege.
+DREAD
+Damage.
+Reproducibility.
+Exploitability.
+Affected Users.
+Discoverability.
+
+Other concepts:
+
+Attack surface analysis.
+Trust boundaries.
+Data flow diagrams.
+Abuse cases.
+Security requirements.
+Risk prioritization.
+16. Secure Software Development
+
+Important practices:
+
+Input validation.
+Output encoding.
+Secure error handling.
+Secure authentication.
+Secure session management.
+Encryption at rest and in transit.
+Secrets management.
+Secure logging.
+Dependency management.
+Code review.
+Security unit testing.
+17. Application Security Standards
+
+Important frameworks and standards:
+
+OWASP ASVS.
+OWASP WSTG.
+OWASP SAMM.
+OWASP API Security Top 10.
+NIST Cybersecurity Framework.
+NIST SSDF.
+ISO 27001.
+CWE.
+CVE.
+CVSS.
+MITRE ATT&CK.
+PART 3: MLOPS
+18. What is MLOps?
+
+MLOps stands for Machine Learning Operations.
+
+It combines Machine Learning, Data Engineering, Software Engineering, and DevOps practices to automate and manage the complete machine learning lifecycle.
+
+MLOps aims to make machine learning systems:
+
+Reproducible.
+Scalable.
+Reliable.
+Observable.
+Maintainable.
+Secure.
+Continuously deployable.
+19. Machine Learning Lifecycle
+19.1 Data Collection
+Data ingestion.
+Data sources.
+Data validation.
+Data quality checks.
+Data governance.
+19.2 Data Preparation
+Data cleaning.
+Feature engineering.
+Data transformation.
+Data labeling.
+Data splitting.
+19.3 Model Development
+Algorithm selection.
+Model training.
+Hyperparameter tuning.
+Experiment tracking.
+Model evaluation.
+19.4 Model Validation
+Accuracy.
+Precision.
+Recall.
+F1 Score.
+ROC-AUC.
+Confusion Matrix.
+Cross-validation.
+19.5 Model Deployment
+Batch inference.
+Real-time inference.
+REST API deployment.
+Model serving.
+Canary deployment.
+Blue-Green deployment.
+19.6 Model Monitoring
+Model performance.
+Data drift.
+Concept drift.
+Prediction drift.
+Latency.
+Throughput.
+Resource utilization.
+19.7 Model Retraining
+Scheduled retraining.
+Trigger-based retraining.
+Data refresh.
+Model comparison.
+Model promotion.
+20. MLOps Tools and Technologies
+Machine Learning Frameworks
+TensorFlow.
+PyTorch.
+Scikit-learn.
+XGBoost.
+Keras.
+Experiment Tracking
+MLflow.
+Weights & Biases.
+Neptune.
+Data and Pipeline Orchestration
+Apache Airflow.
+Kubeflow Pipelines.
+Prefect.
+Dagster.
+Data Versioning
+DVC.
+LakeFS.
+Delta Lake.
+Model Serving
+BentoML.
+KServe.
+Seldon.
+TorchServe.
+TensorFlow Serving.
+Model Monitoring
+Evidently AI.
+Arize AI.
+WhyLabs.
+Prometheus.
+Grafana.
+Infrastructure
+Docker.
+Kubernetes.
+Terraform.
+AWS SageMaker.
+Azure Machine Learning.
+Google Vertex AI.
+21. Model Versioning and Experiment Tracking
+
+Important concepts:
+
+Model registry.
+Experiment tracking.
+Model artifacts.
+Dataset versioning.
+Hyperparameter tracking.
+Training metadata.
+Reproducibility.
+Model lineage.
+
+MLflow components:
+
+MLflow Tracking.
+MLflow Projects.
+MLflow Models.
+MLflow Model Registry.
+22. Data Drift and Model Drift
+Data Drift
+
+A change in the statistical distribution of incoming input data compared with training data.
+
+Concept Drift
+
+A change in the relationship between input variables and target outcomes.
+
+Prediction Drift
+
+A change in the distribution of model predictions.
+
+Detection methods:
+
+Statistical tests.
+Distribution comparisons.
+PSI.
+KL Divergence.
+Evidently reports.
+Model performance monitoring.
+23. MLOps Pipeline Architecture
+
+A typical MLOps pipeline includes:
+
+Data ingestion.
+Data validation.
+Data preprocessing.
+Feature engineering.
+Model training.
+Experiment tracking.
+Model evaluation.
+Model registration.
+Approval and deployment.
+Model monitoring.
+Retraining.
+24. Model Deployment Strategies
+Batch Inference
+
+Predictions are generated for a group of records at scheduled intervals.
+
+Real-Time Inference
+
+Predictions are returned immediately through an API or service.
+
+Canary Deployment
+
+A new model is exposed to a limited portion of traffic before wider rollout.
+
+Blue-Green Deployment
+
+Two deployment environments are maintained to support controlled switching.
+
+Shadow Deployment
+
+A new model receives production-like traffic without controlling actual user-facing predictions.
+
+25. MLOps Metrics
+
+Technical metrics:
+
+Model accuracy.
+Precision.
+Recall.
+F1 Score.
+Prediction latency.
+Throughput.
+CPU and GPU utilization.
+Memory usage.
+
+Operational metrics:
+
+Training duration.
+Deployment frequency.
+Model rollback frequency.
+Pipeline success rate.
+Data quality failure rate.
+Model drift frequency.
+PART 4: AI SECURITY AND MLSecOps
+26. What is MLSecOps?
+
+MLSecOps integrates security into the complete machine learning lifecycle.
+
+It focuses on protecting datasets, models, training pipelines, inference APIs, and ML infrastructure.
+
+Major Security Risks
+Data poisoning.
+Model poisoning.
+Adversarial inputs.
+Model theft.
+Model inversion.
+Membership inference.
+Training data leakage.
+Insecure model serialization.
+Dependency vulnerabilities.
+Unauthorized model access.
+27. AI and LLM Security
+
+Important concepts:
+
+Prompt injection.
+Indirect prompt injection.
+Sensitive information disclosure.
+Insecure output handling.
+Excessive agency.
+RAG security.
+Vector database security.
+Embedding leakage.
+Model supply chain security.
+Insecure plugin and tool integration.
+RAG Security
+
+RAG stands for Retrieval-Augmented Generation.
+
+A RAG architecture generally contains:
+
+Document ingestion.
+Text extraction.
+Chunking.
+Embedding generation.
+Vector database storage.
+Similarity search.
+Context retrieval.
+LLM response generation.
+
+RAG security considerations:
+
+Document-level access control.
+Tenant isolation.
+Secure embedding storage.
+Source validation.
+Prompt injection defense.
+Data leakage prevention.
+Retrieval filtering.
+Audit logging.
+Sensitive data redaction.
+LLM Evaluation
+Answer correctness.
+Context relevance.
+Faithfulness.
+Hallucination rate.
+Retrieval precision.
+Retrieval recall.
+Toxicity.
+Safety evaluation.
+PART 5: CLOUD SECURITY AND INFRASTRUCTURE
+28. Cloud Security Fundamentals
+
+Important topics:
+
+IAM.
+RBAC.
+Network security.
+Encryption.
+Key management.
+Cloud logging.
+Cloud posture management.
+Secrets management.
+Workload identity.
+Zero Trust Architecture.
+AWS Security
+IAM.
+GuardDuty.
+Security Hub.
+Inspector.
+CloudTrail.
+KMS.
+Secrets Manager.
+Config.
+Azure Security
+Microsoft Entra ID.
+Defender for Cloud.
+Key Vault.
+Azure Policy.
+Microsoft Sentinel.
+GCP Security
+Cloud IAM.
+Security Command Center.
+Cloud KMS.
+Cloud Logging.
+Artifact Registry.
+29. Zero Trust Security
+
+Zero Trust is based on the principle of never automatically trusting a user, device, application, or network based only on its location.
+
+Principles:
+
+Verify explicitly.
+Use least privilege.
+Assume breach.
+Continuous verification.
+Strong identity management.
+Micro-segmentation.
+PART 6: AUTOMATION AND OBSERVABILITY
+30. Observability Fundamentals
+
+Observability helps understand the internal state of systems using external outputs.
+
+Three main pillars:
+
+Logs.
+Metrics.
+Traces.
+
+Tools:
+
+Prometheus.
+Grafana.
+OpenTelemetry.
+ELK Stack.
+Loki.
+Jaeger.
+Splunk.
+31. Security Automation
+
+Common automation workflows:
+
+Automated vulnerability scanning.
+Security policy enforcement.
+Secret detection.
+Dependency scanning.
+Automated ticket creation.
+Compliance reporting.
+Incident notifications.
+Container image verification.
+Infrastructure policy validation.
+PART 7: PRACTICAL PROJECTS
+32. DevSecOps Projects
+
+Project 1: Secure CI/CD Pipeline
+
+GitHub repository.
+GitHub Actions.
+Semgrep.
+Trivy.
+Gitleaks.
+Docker.
+Security gates.
+
+Project 2: Kubernetes Security
+
+Kubernetes cluster.
+RBAC.
+Network Policies.
+Kyverno.
+Falco.
+Image scanning.
+
+Project 3: Infrastructure Security
+
+Terraform.
+Checkov.
+AWS IAM.
+Policy as Code.
+Secure state management.
+33. Application Security Projects
+
+Project 1: Secure Web Application
+
+Authentication.
+Authorization.
+Input validation.
+Secure session handling.
+Security headers.
+
+Project 2: API Security Assessment
+
+API inventory.
+Authentication testing.
+Authorization validation.
+Rate limiting.
+Security logging.
+
+Project 3: Automated AppSec Pipeline
+
+SAST.
+SCA.
+DAST.
+Secret scanning.
+Vulnerability reporting.
+34. MLOps Projects
+
+Project 1: End-to-End ML Pipeline
+
+Dataset preparation.
+Model training.
+MLflow tracking.
+Model registry.
+FastAPI deployment.
+Docker packaging.
+
+Project 2: Kubernetes-Based Model Serving
+
+ML model.
+Docker.
+Kubernetes.
+KServe.
+Prometheus.
+Grafana.
+
+Project 3: Automated Model Monitoring
+
+Data drift detection.
+Model performance tracking.
+Automated alerts.
+Retraining pipeline.
+35. MLSecOps Projects
+
+Project 1: Secure ML Pipeline
+
+Dataset validation.
+Data access control.
+Dependency scanning.
+Model artifact verification.
+Model registry permissions.
+
+Project 2: Secure RAG Application
+
+Document access control.
+Vector database security.
+Prompt injection testing.
+Sensitive data protection.
+Retrieval evaluation.
+PART 8: IMPORTANT INTERVIEW AND ADVANCED CONCEPTS
+36. DevSecOps Interview Topics
+What is DevSecOps?
+What is Shift Left Security?
+Difference between SAST and DAST.
+What is SCA?
+What is SBOM?
+What is SLSA?
+What is IaC security?
+What are container security best practices?
+How do you secure a CI/CD pipeline?
+How do you implement security gates?
+37. Application Security Interview Topics
+Explain OWASP Top 10.
+Explain SQL Injection.
+What is XSS?
+What is CSRF?
+What is SSRF?
+What is BOLA?
+Explain OAuth 2.0 and OIDC.
+What is JWT?
+What is threat modeling?
+Explain STRIDE.
+How do you secure REST APIs?
+38. MLOps Interview Topics
+What is MLOps?
+Difference between DevOps and MLOps.
+What is MLflow?
+What is model drift?
+What is data drift?
+What is model registry?
+How do you version datasets?
+What is model monitoring?
+How do you deploy models on Kubernetes?
+Explain batch versus real-time inference.
+39. Advanced Architecture Topics
+Secure multi-cloud architecture.
+GitOps.
+Policy as Code.
+Zero Trust.
+Software supply chain security.
+Feature store architecture.
+Distributed model training.
+Model governance.
+ML pipeline orchestration.
+AI red teaming.
+LLM observability.
+Confidential computing.
+Privacy-preserving machine learning.
+PART 9: GLOSSARY
+Term	Meaning
+CI	Continuous Integration
+CD	Continuous Delivery / Deployment
+SDLC	Software Development Life Cycle
+SAST	Static Application Security Testing
+DAST	Dynamic Application Security Testing
+IAST	Interactive Application Security Testing
+SCA	Software Composition Analysis
+SBOM	Software Bill of Materials
+IaC	Infrastructure as Code
+RBAC	Role-Based Access Control
+ABAC	Attribute-Based Access Control
+IAM	Identity and Access Management
+JWT	JSON Web Token
+API	Application Programming Interface
+CVE	Common Vulnerabilities and Exposures
+CWE	Common Weakness Enumeration
+CVSS	Common Vulnerability Scoring System
+MLOps	Machine Learning Operations
+MLSecOps	Machine Learning Security Operations
+RAG	Retrieval-Augmented Generation
+LLM	Large Language Model
+SLSA	Supply-chain Levels for Software Artifacts
+MTTR	Mean Time to Remediate / Repair
+PSI	Population Stability Index
+PART 10: HOW TO USE THIS KNOWLEDGE BASE
+
+This document can be used as a reference for answering questions in the following areas:
+
+Technical definitions and explanations.
+Architecture design and implementation.
+Tool comparisons.
+Security best practices.
+Vulnerability analysis and mitigation.
+CI/CD pipeline design.
+Kubernetes and cloud security.
+Machine learning lifecycle management.
+AI and LLM security.
+Troubleshooting and root cause analysis.
+Practical project guidance.
+Technical interview preparation.
+Industry standards and compliance.
+Security automation.
+Advanced research and engineering.
+
+When answering questions based on this knowledge base:
+
+Explain concepts from beginner to advanced level.
+Include practical examples where useful.
+Explain the purpose and working mechanism of tools.
+Compare alternative technologies.
+Describe architecture and workflows.
+Include implementation considerations.
+Highlight security risks and mitigations.
+Clearly distinguish facts, assumptions, and recommendations.
+Mention when information depends on software version, cloud provider, or current standards.
+
+This knowledge base is an expandable technical reference covering DevSecOps, Application Security, MLOps, MLSecOps, Cloud Security, and AI Security.
